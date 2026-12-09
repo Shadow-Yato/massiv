@@ -21,7 +21,6 @@ int main() {
   bool hasRepeated;
   int maxRepeated;
 
-  // Input block
   cout << "Enter row count and column count: ";
   cin >> rowCount >> columnCount;
   if (rowCount < 1 || rowCount > maxSize ||
@@ -41,14 +40,13 @@ int main() {
       }
     }
   }
-
-  // Calculation block
+  
   repeatedCount = 0;
   hasRepeated = false;
   maxRepeated = 0;
   for (int rowIndex = 0; rowIndex < rowCount; ++rowIndex) {
     for (int columnIndex = 0; columnIndex < columnCount; ++columnIndex) {
-      // Count how many elements are equal to the current one
+      
       sameCount = 0;
       for (int otherRowIndex = 0; otherRowIndex < rowCount; ++otherRowIndex) {
         for (int otherColumnIndex = 0; otherColumnIndex < columnCount;
@@ -60,11 +58,11 @@ int main() {
         }
       }
 
-      // The element itself is counted too, so more than one means a repeat
+      
       if (sameCount > 1) {
         repeatedList[repeatedCount] = matrix[rowIndex][columnIndex];
         ++repeatedCount;
-        // Maximum cannot start from 0, because all numbers may be negative
+       
         if (!hasRepeated || matrix[rowIndex][columnIndex] > maxRepeated) {
           maxRepeated = matrix[rowIndex][columnIndex];
           hasRepeated = true;
@@ -73,7 +71,7 @@ int main() {
     }
   }
 
-  // Output block
+ 
   cout << "Matrix:" << endl;
   for (int rowIndex = 0; rowIndex < rowCount; ++rowIndex) {
     for (int columnIndex = 0; columnIndex < columnCount; ++columnIndex) {
